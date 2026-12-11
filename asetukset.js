@@ -1,3 +1,4 @@
+
 const asetukset = {
     halkaisija: 1100,
     ulkosade: 380,
@@ -29,24 +30,31 @@ const asetukset = {
         avainvari: "#000000",
         avainX: 3,
         avainY: -14,
-        avainKierto: 9,
+        // nuottiavaimen kierto
+        avainKierto: 5,
 
         etumerkkiKoko: 23,
-        etumerkkiX: 28,
-        etumerkkiY: 0,
+        //  nuottiavaimen ja ensimmäisen etumerkin välinen etäisyys
+        etumerkkiX: 31,
+        // etumerkkien pystysäätö
+        ylennysY: -3,
+        alennusY: -5,
         etumerkkiVali: 10,
-        etumerkkiVari: "#000000",
+        etumerkkiVari: "#000000"
+    },
 
-        enharmoniset: {
+    enharmoniset: {
         nayta: true,
         asettelu: "paallekkain",
         etaisyys: 60,
         toinenKoko: 1.0
-}
+    },
 
-        
-
-    }    
+    tallennus: {
+        tiedostonimi: "kvinttiympyra",
+        pngKerroin: 2,
+        lapinakyvaTausta: false
+    }
 };
 
 const sektorit = [
@@ -65,4 +73,3 @@ const sektorit = [
     ["B",      "Gm",  "#c479cf", "#f18348", [-2]],
     ["F",      "Dm",  "#e981b2", "#f5b64a", [-1]]
 ];
-

@@ -1,117 +1,160 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Kvinttiympyrä</title>
 
+
     <style>
-        body {
-            margin: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        svg {
-            width: 95vmin;
-            height: 95vmin;
-        }
-    </style>
-</head>
-<body>
-
-<svg id="ympyra"
-     xmlns="http://www.w3.org/2000/svg">
-</svg>
-
-<script src="asetukset.js"></script>
-
-<script>
-const svg = document.getElementById("ympyra");
-const ns = "http://www.w3.org/2000/svg";
-
-const koko = asetukset.halkaisija;
-const keskus = koko / 2;
-
-svg.setAttribute("viewBox", `0 0 ${koko} ${koko}`);
-svg.style.background = asetukset.taustavari;
-
-function elementti(nimi, ominaisuudet) {
-    const e = document.createElementNS(ns, nimi);
-
-    for (const [avain, arvo] of Object.entries(ominaisuudet)) {
-        e.setAttribute(avain, arvo);
+    body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: Arial, sans-serif;
     }
 
-    svg.appendChild(e);
-    return e;
+    svg {
+        width: 90vmin;
+        height: 90vmin;
+    }
+
+    .tyokalut {
+        display: flex;
+        gap: 10px;
+        margin: 15px;
+        align-items: center;
+    }
+
+    button, select {
+        padding: 8px 15px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+@media print {
+    .tyokalut {
+        display: none;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    body {
+        margin: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
 }
 
-function piste(sade, kulma) {
-    const rad = kulma * Math.PI / 180;
+</style>
 
-    return [
-        keskus + sade * Math.cos(rad),
-        keskus + sade * Math.sin(rad)
-    ];
-}
 
-function sektori(r1, r2, kulma, leveys, vari) {
 
-    const a = kulma - leveys / 2;
-    const b = kulma + leveys / 2;
 
-    const p1 = piste(r2, a);
-    const p2 = piste(r2, b);
-    const p3 = piste(r1, b);
-    const p4 = piste(r1, a);
+  </head>
+  <body>
+    <svg id="ympyra" xmlns="http://www.w3.org/2000/svg"></svg>
 
-    let d = `
+    <script src="asetukset.js"></script>
+
+    <script>
+      const svg = document.getElementById("ympyra");
+      const ns = "http://www.w3.org/2000/svg";
+
+      const koko = asetukset.halkaisija;
+      const keskus = koko / 2;
+
+      svg.setAttribute("viewBox", `0 0 ${koko} ${koko}`);
+      svg.style.background = asetukset.taustavari;
+
+      function elementti(nimi, ominaisuudet) {
+        const e = document.createElementNS(ns, nimi);
+
+        for (const [avain, arvo] of Object.entries(ominaisuudet)) {
+          e.setAttribute(avain, arvo);
+        }
+
+        svg.appendChild(e);
+        return e;
+      }
+
+      function piste(sade, kulma) {
+        const rad = (kulma * Math.PI) / 180;
+
+        return [keskus + sade * Math.cos(rad), keskus + sade * Math.sin(rad)];
+      }
+
+      function sektori(r1, r2, kulma, leveys, vari) {
+        const a = kulma - leveys / 2;
+        const b = kulma + leveys / 2;
+
+        const p1 = piste(r2, a);
+        const p2 = piste(r2, b);
+        const p3 = piste(r1, b);
+        const p4 = piste(r1, a);
+
+        let d = `
         M ${p1.join(" ")}
         A ${r2} ${r2} 0 0 1 ${p2.join(" ")}
         L ${p3.join(" ")}
     `;
 
-    if (r1 > 0) {
-        d += `
+        if (r1 > 0) {
+          d += `
             A ${r1} ${r1} 0 0 0 ${p4.join(" ")}
         `;
-    }
+        }
 
-    d += " Z";
+        d += " Z";
 
-    elementti("path", {
-        d: d,
-        fill: vari,
-        stroke: asetukset.reunavari,
-        "stroke-width": asetukset.reunapaksuus
-    });
-}
+        elementti("path", {
+          d: d,
+          fill: vari,
+          stroke: asetukset.reunavari,
+          "stroke-width": asetukset.reunapaksuus,
+        });
+      }
 
-function teksti(sisalto, sade, kulma, fonttikoko) {
+      function teksti(sisalto, sade, kulma, fonttikoko) {
+        const [x, y] = piste(sade, kulma);
 
-    const [x, y] = piste(sade, kulma);
+        const e = elementti("text", {
+          x: x,
+          y: y,
+          "text-anchor": "middle",
+          "dominant-baseline": "central",
+          "font-family": asetukset.fontti,
+          "font-size": fonttikoko,
+          fill: asetukset.tekstivari,
+        });
 
-    const e = elementti("text", {
-        x: x,
-        y: y,
-        "text-anchor": "middle",
-        "dominant-baseline": "central",
-        "font-family": asetukset.fontti,
-        "font-size": fonttikoko,
-        fill: asetukset.tekstivari
-    });
+        e.textContent = sisalto;
+      }
 
-    e.textContent = sisalto;
-}
 
-function piirraNuottiviivasto(kulma, etumerkit = 0) {
-
+function piirraNuottiviivasto(
+    kulma,
+    etumerkit = 0,
+    dx = 0,
+    dy = 0,
+    sadeMuutos = 0,
+    skaala = 1
+) {
     const n = asetukset.nuottiviivasto;
 
     if (!n.nayta) return;
 
-    const [x, y] = piste(n.sade, kulma);
+    const [px, py] = piste(n.sade + sadeMuutos, kulma);
+    const x = px + dx;
+    const y = py + dy;
 
     let kierto = n.kierto;
 
@@ -124,7 +167,11 @@ function piirraNuottiviivasto(kulma, etumerkit = 0) {
     }
 
     const ryhma = elementti("g", {
-        transform: `translate(${x}, ${y}) rotate(${kierto})`
+        transform: `
+            translate(${x}, ${y})
+            rotate(${kierto})
+            scale(${skaala})
+        `
     });
 
     function osa(nimi, ominaisuudet) {
@@ -152,7 +199,6 @@ function piirraNuottiviivasto(kulma, etumerkit = 0) {
 
     // Viisi nuottiviivaa
     for (let i = 0; i < 5; i++) {
-
         const y = (i - 2) * n.viivavali;
 
         osa("line", {
@@ -165,13 +211,12 @@ function piirraNuottiviivasto(kulma, etumerkit = 0) {
         });
     }
 
-// Nuottiavain
-if (n.avain === "G") {
+    // G-avain
+    if (n.avain === "G") {
+        const ax = -n.leveys / 2 + n.avainX;
+        const ay = n.viivavali + n.avainY;
 
-    const ax = -n.leveys / 2 + n.avainX;
-    const ay = n.viivavali + n.avainY;
-
-    const avain = osa("text", {
+        const avain = osa("text", {
             x: ax,
             y: ay,
             "font-size": n.avainkoko,
@@ -184,25 +229,44 @@ if (n.avain === "G") {
         avain.textContent = "𝄞";
     }
 
-    // Etumerkkien sijainnit G-avaimella
-    const ylennykset = [-2, -0.5, -2.5, -1, 0.5, -1.5, 0];
-    const alennukset = [0, -1.5, 0.5, -1, 1, -0.5, 1.5];
+    // Etumerkkien korkeudet G-avaimella
+    const ylennykset = [
+        -2, -0.5, -2.5, -1, 0.5, -1.5, 0
+    ];
+
+    const alennukset = [
+        0, -1.5, 0.5, -1, 1, -0.5, 1.5
+    ];
 
     const sijainnit = etumerkit > 0
         ? ylennykset
         : alennukset;
 
-    const merkki = etumerkit > 0 ? "♯" : "♭";
-    const maara = Math.min(Math.abs(etumerkit), 7);
+    const maara = Math.abs(etumerkit);
 
-    for (let i = 0; i < maara; i++) {
+    // Kaksoisylennykset ja kaksoisalennukset
+    const kaksoismerkit = Math.max(0, maara - 7);
+    const merkkeja = Math.min(maara, 7);
+
+    for (let i = 0; i < merkkeja; i++) {
+
+        // Teoreettisissa sävellajeissa kaksoismerkit
+        // sijoitetaan ennen yksinkertaisia merkkejä.
+        const kaksois = i < kaksoismerkit;
+
+        let merkki;
+
+        if (etumerkit > 0) {
+            merkki = kaksois ? "𝄪" : "♯";
+        } else {
+            merkki = kaksois ? "𝄫" : "♭";
+        }
 
         const x = -n.leveys / 2
             + n.etumerkkiX
             + i * n.etumerkkiVali;
 
-        const y = sijainnit[i] * n.viivavali
-            + n.etumerkkiY;
+        const y = sijainnit[i] * n.viivavali + (etumerkit > 0 ? n.ylennysY : n.alennusY);
 
         const e = osa("text", {
             x: x,
@@ -216,48 +280,116 @@ if (n.avain === "G") {
 
         e.textContent = merkki;
     }
-
-
 }
 
+      const ulko = asetukset.ulkosade;
+      const sisa = asetukset.sisasade;
+      const leveys = 360 / sektorit.length;
 
+      // 1. Piirretään kvinttiympyrän sektorit ja tekstit
 
-const ulko = asetukset.ulkosade;
-const sisa = asetukset.sisasade;
-const leveys = 360 / sektorit.length;
+      sektorit.forEach((rivi, i) => {
+        const [duuri, molli, duurivari, mollivari] = rivi;
+        const kulma = -90 + i * leveys;
 
-sektorit.forEach((rivi, i) => {
+        sektori(sisa, ulko, kulma, leveys, duurivari);
+        sektori(0, sisa, kulma, leveys, mollivari);
 
-    const [duuri, molli, duurivari, mollivari] = rivi;
-    const kulma = -90 + i * leveys;
+        teksti(
+          duuri,
+          (ulko + sisa) / 2,
+          kulma,
+          asetukset.duurifontti
+        );
 
-    sektori(sisa, ulko, kulma, leveys, duurivari);
-    sektori(0, sisa, kulma, leveys, mollivari);
+        teksti(
+          molli,
+          sisa * 0.75,
+          kulma,
+          asetukset.mollifontti
+        );
+      });
 
-    teksti(
-        duuri,
-        (ulko + sisa) / 2,
-        kulma,
-        asetukset.duurifontti
-    );
+      // 2. Piirretään nuottiviivastot
 
-    teksti(
-        molli,
-        sisa * 0.75,
-        kulma,
-        asetukset.mollifontti
-    );
-});
+      sektorit.forEach((rivi, i) => {
+        const kulma = -90 + i * leveys;
+        const etumerkit = rivi[4];
+        const e = asetukset.enharmoniset;
 
-sektorit.forEach((rivi, i) => {
-    const kulma = -90 + i * leveys;
-    const etumerkit = rivi[4][0];
+        if (etumerkit.length === 1 || !e.nayta) {
+          piirraNuottiviivasto(kulma, etumerkit[0]);
+          return;
+        }
 
-    piirraNuottiviivasto(kulma, etumerkit);
-});
+        const d = e.etaisyys;
 
+        switch (e.asettelu) {
+          case "paallekkain":
 
-</script>
+            piirraNuottiviivasto(
+              kulma, etumerkit[0],
+              0, -d / 2
+            );
 
-</body>
+            piirraNuottiviivasto(
+              kulma, etumerkit[1],
+              0, d / 2, 0, e.toinenKoko
+            );
+
+            break;
+
+          case "vierekkain":
+
+            piirraNuottiviivasto(
+              kulma, etumerkit[0],
+              -d / 2, 0
+            );
+
+            piirraNuottiviivasto(
+              kulma, etumerkit[1],
+              d / 2, 0, 0, e.toinenKoko
+            );
+
+            break;
+
+          case "eriKehilla":
+
+            piirraNuottiviivasto(
+              kulma, etumerkit[0],
+              0, 0, -d / 2
+            );
+
+            piirraNuottiviivasto(
+              kulma, etumerkit[1],
+              0, 0, d / 2, e.toinenKoko
+            );
+
+            break;
+
+          default:
+
+            piirraNuottiviivasto(kulma, etumerkit[0]);
+        }
+      });
+
+    </script>
+  </body>
 </html>
+<div class="tyokalut">
+
+    <button onclick="tallennaSVG()">
+        Tallenna SVG
+    </button>
+
+    <button onclick="tallennaPNG()">
+        Tallenna PNG
+    </button>
+
+    <select id="pngKerroin">
+        <option value="1">1 ×</option>
+        <option value="2">2 ×</option>
+        <option value="4">4 ×</option>
+    </select>
+
+</div>
