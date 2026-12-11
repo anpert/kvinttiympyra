@@ -111,5 +111,11 @@ function vaihdaNakymat() {
     piirraYmpyra();
 }
 
+function vaihdaSavelnimisto() {
+    asetukset.savelnimisto = document.getElementById("savelnimisto").value;
+    piirraYmpyra();
+}
+
+document.getElementById("savelnimisto").value = asetukset.savelnimisto;
 document.getElementById("nakymavalitsin").value = asetukset.nakymat;
 piirraYmpyra();

@@ -1,4 +1,5 @@
 const asetukset = {
+    savelnimisto: "saksalainen",
     nakymat: "duuriMolli",
     halkaisija: 1100,
     ulkosade: 380,

@@ -38,6 +38,12 @@
             <option value="duuriympyra">Duuriympyrä</option>
         </select>
 
+        <select id="savelnimisto" aria-label="Sävelnimistö" onchange="vaihdaSavelnimisto()">
+            <option value="latinalainen">Latinalainen sävelnimistö (DO RE MI)</option>
+            <option value="anglosaksinen">Anglosaksinen sävelnimistö (A B C)</option>
+            <option value="saksalainen">Saksalainen sävelnimistö (A H C)</option>
+        </select>
+
         <select id="varikartta" onchange="vaihdaVarikartta()">
             <option value="alkuperainen">Alkuperäinen</option>
             <option value="sininen">Hillitty sininen</option>
@@ -73,6 +79,7 @@
 
     <script src="js/asetukset.js"></script>
     <script src="data/sektorit.js"></script>
+    <script src="data/savelnimet.js"></script>
     <script src="data/varikartat.js"></script>
     <script src="js/kvinttiympyra.js"></script>
     <script src="js/nuottiviivasto.js"></script>

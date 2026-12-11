@@ -14,7 +14,8 @@ function piirraYmpyra() {
     const mollit = nakymat === "duuriMolli";
     const sisaraja = nakymat === "duuriympyra" ? 0 : sisa;
     sektorit.forEach((rivi, i) => {
-        const [duuri, molli, duurivari, mollivari] = rivi;
+        const [, , duurivari, mollivari] = rivi;
+        const [duuri, molli] = savelnimet[asetukset.savelnimisto][i];
         const kulma = -90 + i * leveys;
         sektori(sisaraja, ulko, kulma, leveys, duurivari, "duuri", i);
         if (mollit) sektori(0, sisa, kulma, leveys, mollivari, "molli", i);
