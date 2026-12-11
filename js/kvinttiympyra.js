@@ -49,10 +49,13 @@ function elementti(nimi, ominaisuudet) {
         });
       }
 
-      function teksti(sisalto, sade, kulma, fonttikoko) {
+      function teksti(sisalto, sade, kulma, fonttikoko, tyyppi, indeksi) {
         const [x, y] = piste(sade, kulma);
 
         const e = elementti("text", {
+          class: "savelnimi",
+          "data-tyyppi": tyyppi,
+          "data-indeksi": indeksi,
           x: x,
           y: y,
           "text-anchor": "middle",

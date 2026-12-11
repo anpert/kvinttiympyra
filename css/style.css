@@ -45,3 +45,13 @@ body {
         margin: 10mm;
     }
 }
+
+.tyokalut { flex-wrap: wrap; justify-content: center; }
+#asetuspaneeli { width: min(94%, 850px); margin: 0 0 20px; padding: 12px; box-sizing: border-box; border: 1px solid #bbb; border-radius: 6px; }
+#asetuspaneeli summary { cursor: pointer; }
+#asetuskentat { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 10px 20px; margin: 14px 0; }
+#asetuskentat label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#asetuskentat label span { flex: 1 1 120px; }
+#asetuskentat input[type=range] { width: 110px; }
+#asetuskentat output { min-width: 32px; text-align: right; }
+@media print { #asetuspaneeli { display: none; } }

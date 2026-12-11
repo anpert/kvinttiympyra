@@ -48,6 +48,7 @@
         </select>
 
         <button type="button" onclick="muokkaaVarikarttaa()" data-i18n="edit">Muokkaa</button>
+        <button type="button" onclick="document.getElementById('asetuspaneeli').open = !document.getElementById('asetuspaneeli').open" data-i18n="settings">Asetukset</button>
         <select id="kielivalitsin" data-i18n-label="language" onchange="vaihdaKieli(this.value)">
             <option value="fi">Suomi</option>
             <option value="en">English</option>
@@ -58,6 +59,11 @@
         </select>
     </div>
 
+    <details id="asetuspaneeli">
+        <summary data-i18n="settings">Asetukset</summary>
+        <div id="asetuskentat"></div>
+        <button type="button" onclick="palautaUlkoasu()" data-i18n="resetSettings">Palauta oletukset</button>
+    </details>
     <dialog id="variDialogi">
         <h3 data-i18n="dialog">Oma värikartta</h3>
         <p data-i18n="hex">Liitä HEX-värikoodit välilyönnein eroteltuina.</p>
@@ -90,5 +96,6 @@
     <script src="js/main.js"></script>
     <script src="js/tallennus.js"></script>
     <script src="js/kayttoliittyma.js"></script>
+    <script src="js/asetuspaneeli.js"></script>
   </body>
 </html>

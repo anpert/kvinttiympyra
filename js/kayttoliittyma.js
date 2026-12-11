@@ -1,3 +1,9 @@
+function kontrastivari(hex) {
+    const rgb = [1,3,5].map(i => parseInt(hex.slice(i,i+2),16)/255)
+        .map(v => v <= 0.04045 ? v/12.92 : ((v+0.055)/1.055)**2.4);
+    const l = 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
+    return l > Math.sqrt(0.0525)-0.05 ? "#000000" : "#ffffff";
+}
 let viivastotNakyvissa = asetukset.nuottiviivasto.nayta;
 
         function vaihdaViivastot() {
@@ -57,7 +63,10 @@ function paivitaVarit() {
             const mollit = varikartat[aktiivinenVarikartta]?.molli;
             mollivari = mollit?.length ? mollit[i % mollit.length] : vaalennaVari(duurivari, 25);
         }
-        polku.setAttribute("fill", polku.dataset.tyyppi === "duuri" ? duurivari : mollivari);
+        const vari = polku.dataset.tyyppi === "duuri" ? duurivari : mollivari;
+        polku.setAttribute("fill", vari);
+        const nimi = svg.querySelector(`.savelnimi[data-tyyppi="${polku.dataset.tyyppi}"][data-indeksi="${i}"]`);
+        if (nimi) nimi.setAttribute("fill", asetukset.automaattinenTekstivari ? kontrastivari(vari) : asetukset.tekstivari);
     });
 }
 

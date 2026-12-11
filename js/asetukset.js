@@ -10,6 +10,7 @@ const asetukset = {
     fontti: "Arial",
     duurifontti: 40,
     mollifontti: 30,
+    automaattinenTekstivari: true,
     tekstivari: "#000000",
     nuottiviivasto: {
         nayta: true,

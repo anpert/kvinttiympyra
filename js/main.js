@@ -7,6 +7,7 @@ svg.style.background = asetukset.taustavari;
 
 function piirraYmpyra() {
     svg.replaceChildren();
+    svg.style.background = asetukset.taustavari;
     const ulko = asetukset.ulkosade;
     const sisa = asetukset.sisasade;
     const leveys = 360 / sektorit.length;
@@ -19,8 +20,8 @@ function piirraYmpyra() {
         const kulma = -90 + i * leveys;
         sektori(sisaraja, ulko, kulma, leveys, duurivari, "duuri", i);
         if (mollit) sektori(0, sisa, kulma, leveys, mollivari, "molli", i);
-        teksti(duuri, nakymat === "duuriympyra" ? ulko * 0.75 : (ulko + sisa) / 2, kulma, asetukset.duurifontti);
-        if (mollit) teksti(molli, sisa * 0.75, kulma, asetukset.mollifontti);
+        teksti(duuri, nakymat === "duuriympyra" ? ulko * 0.75 : (ulko + sisa) / 2, kulma, asetukset.duurifontti, "duuri", i);
+        if (mollit) teksti(molli, sisa * 0.75, kulma, asetukset.mollifontti, "molli", i);
     });
       // 2. Piirretään nuottiviivastot
 
