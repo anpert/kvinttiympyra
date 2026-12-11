@@ -2,6 +2,7 @@
 <html lang="fi">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title data-i18n="title">Kvinttiympyrä</title>
 
 
@@ -12,7 +13,7 @@
 
   </head>
   <body>
-    <svg id="ympyra" xmlns="http://www.w3.org/2000/svg"></svg>
+    <svg role="img" data-i18n-label="title" id="ympyra" xmlns="http://www.w3.org/2000/svg"></svg>
     <div class="tyokalut">
         <button id="viivastoPainike" onclick="vaihdaViivastot()">
             Piilota nuottiviivastot
@@ -69,10 +70,11 @@
         <input hidden type="file" id="asetustiedosto" accept=".json,application/json" onchange="tuoAsetukset(this)">
         <p id="asetustila" role="status"></p>
     </details>
-    <dialog id="variDialogi">
-        <h3 data-i18n="dialog">Oma värikartta</h3>
+    <dialog id="variDialogi" aria-labelledby="variOtsikko">
+        <h3 id="variOtsikko" data-i18n="dialog">Oma värikartta</h3>
         <p data-i18n="hex">Liitä HEX-värikoodit välilyönnein eroteltuina.</p>
         <textarea id="omaVarikartta"
+            data-i18n-label="hex"
             rows="5"
             cols="50"
             placeholder="#aabbcc #ddeeff #ccddee"></textarea>
@@ -80,7 +82,7 @@
         <input type="file"
             accept=".txt" data-i18n-label="filelabel"
             onchange="lueVarikartta(this)">
-        <p id="variVirhe" style="color: red;"></p>
+        <p id="variVirhe" role="alert"></p>
         <button onclick="kaytaOmaaVarikarttaa()" data-i18n="apply">
             Ota käyttöön
         </button>
@@ -89,6 +91,8 @@
         </button>
     </dialog>
 
+
+    <footer><span data-i18n="title">Kvinttiympyrä</span> · v1.0.0 <img src="assets/human-involved.webp" alt="Human Involved — Human Prompted AI, Human Verified Output" width="64" height="61"></footer>
 
     <script src="data/kielet.js"></script>
     <script src="js/kielivalinta.js"></script>

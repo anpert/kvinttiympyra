@@ -1,29 +1,43 @@
-# KVINTTIYMPYRÄ
+# Kvinttiympyrä / Circle of fifths
 
-    index.html
-    css/
-        style.css
-    js/
-        asetukset.js
-        main.js
-        kvinttiympyra.js
-        nuottiviivasto.js
-        tallennus.js
-        kayttoliittyma.js
-    data/
-        sektorit.js
-        varikartat.js
+Version 1.0.0
 
+![Human Involved](assets/human-involved.webp)
 
-## Custom colours:
+[English](#english) · [Lisenssi / License](LICENSE)
 
-#385c85 #527497 #6b8caa #85a3bc #9ebbcf #b8d3e1
+## Käyttöönotto
+Avaa `index.html` selaimessa tai käytä VS Coden Live Serveriä. Ohjelma ei tarvitse palvelinrajapintaa tai ulkoisia kirjastoja.
 
-## Skrjabin- värikartta
-#ef2020 #ffa078 #ffe000 #42b84b #a9d8f5 #a9d8f5 #2455df #8c40bc #ae468d #87939e #87939e #a51c24
+## Käyttö
+- Valitse ympyränäkymä, sävelnimistö, värikartta ja käyttöliittymän kieli.
+- Asetukset-paneelissa voit säätää geometriaa, fontteja, värejä ja nuottiviivastoja.
+- Oma värikartta hyväksyy välilyönnein erotellut kuusinumeroiset HEX-koodit, esimerkiksi `#ffffff #123456`.
+- SVG sopii vektorigrafiikkaan ja PNG rasterikuvaksi. PNG:n kertoimet 1, 2 ja 4 tuottavat oletusmitoilla 1100, 2200 ja 4400 pikselin neliökuvat.
+- Vie asetukset JSON-tiedostoon varmuuskopioksi. Tuo asetukset palauttaa tallennetun kokonaisuuden.
+- Palauta ulkoasu nollaa ulkoasusäädöt. Palauta tehdasasetukset nollaa myös valinnat ja oman värikartan, mutta säilyttää kielen.
 
-## Messaen- värikartta:
-#ffffff #ffdf00 #a6c89a #164a9c #e53935 #966438 #d4af37 #dddddd #305ac8 #c46d9c #b77b80 #b8dca8
+## Tallennus ja rajoitukset
+Asetukset tallentuvat selaimen localStorageen. Eri selaimet, osoitteet ja portit voivat käyttää eri tallennustilaa. Paikallisten file://-sivujen tallennuskäytös riippuu selaimesta. Käytä JSON-vientiä siirrettävään varmuuskopioon.
+Äärimmäiset mitat voivat aiheuttaa tekstien ja viivastojen päällekkäisyyttä. Nuottimerkkien ulkoasu riippuu käytettävissä olevista fonteista.
 
-## Pablo Picasso: kolme muusikkoa
-#241305 #5d330e #714919 #9d6014 #cd6811 #d19823 #b88523 #e3deae #ece9cd #a69465 #636caa #685c5d        
+## Värikarttojen kehittäminen
+Lisää kartta tiedostoon `data/varikartat.js`. Duurivärit ovat `duuri`-taulukossa, valinnaiset mollivärit `molli`-taulukossa. Karttojen valikko muodostetaan automaattisesti.
+
+## Kehitys ja tekoälyn käyttö
+Ihmisen ohjaama tekoälyavusteinen projekti. Ylläpitäjä vastaa ideasta, musiikkiteoreettisista vaatimuksista, kehityksen ohjauksesta ja hyväksymistestauksesta. OpenAI ChatGPT on osallistunut merkittävästi suunnitteluun, ohjelmointiin ja dokumentointiin. Human Involved -tunnus kuvaa omaehtoista kehitysmenetelmää, ei ulkopuolista sertifiointia. Ohjelmakoodi on MIT-lisensoitu siltä osin kuin lisensoitavia oikeuksia on olemassa. Tunnuksen käyttöehdot ovat erilliset (ks. NOTICE.md).
+
+## English
+Interactive circle of fifths, version 1.0.0. Open `index.html` in a browser or use VS Code Live Server. No backend or external libraries are required.
+
+### Usage
+- Select a circle layout, note naming convention, palette and interface language.
+- Adjust geometry, typography, colors and staves in the settings panel.
+- Custom palettes accept space-separated six-digit HEX colors.
+- Export SVG or PNG, or print using Ctrl+P.
+- Export/import settings as JSON. Appearance reset restores appearance defaults; factory reset also restores selections and clears the custom palette while retaining language.
+- Settings are stored locally in the browser. Storage varies by browser and origin; use JSON for portable backups. Extreme dimensions may cause overlaps; music glyphs depend on installed fonts.
+- Add palettes in `data/varikartat.js` using `duuri` and optional `molli` arrays. The menu is generated automatically.
+
+### Development and AI involvement
+This is a human-led, AI-assisted software project. The maintainer is responsible for the original concept, music-theoretical requirements, development direction and acceptance testing. OpenAI ChatGPT contributed substantially to design, implementation and documentation. The Human Involved badge is a self-declaration, not third-party certification. The code is released under the MIT License to the extent that licensable rights exist. The badge has separate terms; see NOTICE.md.

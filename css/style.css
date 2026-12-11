@@ -55,3 +55,28 @@ body {
 #asetuskentat input[type=range] { width: 110px; }
 #asetuskentat output { min-width: 32px; text-align: right; }
 @media print { #asetuspaneeli { display: none; } }
+
+/* v0.16.0: responsive controls and keyboard focus */
+body { color: #20252b; background: #fff; }
+#ympyra { display: block; width: min(90vmin, 100%); height: auto; aspect-ratio: 1; }
+.tyokalut { box-sizing: border-box; width: min(96%, 1100px); margin: 12px auto; gap: 8px; }
+button, select { box-sizing: border-box; max-width: 100%; min-height: 38px; border: 1px solid #a4adb8; border-radius: 6px; background: #f6f8fa; color: #20252b; }
+button:hover, select:hover { background: #e8edf3; }
+:focus-visible { outline: 3px solid #2468ad; outline-offset: 3px; }
+#asetuskentat { grid-template-columns: repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+#asetuspaneeli > button { margin: 4px 2px; }
+#variDialogi { box-sizing: border-box; width: min(92vw, 560px); max-height: 90vh; overflow: auto; border: 1px solid #a4adb8; border-radius: 10px; padding: 20px; }
+#variDialogi textarea { box-sizing: border-box; width: 100%; resize: vertical; }
+#variDialogi input { max-width: 100%; }
+#variDialogi::backdrop { background: #0007; }
+#variVirhe { color: #a51d24; }
+footer { margin: 8px 0 20px; color: #58616c; font-size: 13px; }
+@media (max-width: 600px) {
+  #ympyra { width: 100%; }
+  .tyokalut > button, .tyokalut > select { flex: 1 1 140px; min-height: 44px; }
+  #asetuspaneeli { padding: 10px; }
+}
+@media print {
+  footer, #variDialogi { display: none !important; }
+  #ympyra { width: 100%; height: auto; }
+}
