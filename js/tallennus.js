@@ -105,7 +105,7 @@
                 canvas.toBlob(function (png) {
 
                     if (!png) {
-                        alert("PNG-kuvan muodostaminen epäonnistui.");
+                        alert(kaanna("pngerror"));
                         return;
                     }
 
@@ -124,7 +124,7 @@
 
                 URL.revokeObjectURL(url);
 
-                alert("SVG-kuvan muuntaminen PNG-kuvaksi epäonnistui.");
+                alert(kaanna("svgerror"));
             };
 
             kuva.src = url;

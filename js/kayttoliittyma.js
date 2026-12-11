@@ -16,8 +16,8 @@ let viivastotNakyvissa = asetukset.nuottiviivasto.nayta;
 
             document.getElementById("viivastoPainike").textContent =
                 viivastotNakyvissa
-                    ? "Piilota nuottiviivastot"
-                    : "Näytä nuottiviivastot";
+                    ? kaanna("hide")
+                    : kaanna("show");
 }
 
 
@@ -74,7 +74,7 @@ function kaytaOmaaVarikarttaa() {
     const varit = teksti.trim().split(/\s+/);
     const kelvollinen = varit.every(vari => /^#[0-9a-fA-F]{6}$/.test(vari));
     if (!kelvollinen) {
-        document.getElementById("variVirhe").textContent = "Tarkista HEX-värikoodit.";
+        document.getElementById("variVirhe").textContent = kaanna("invalid");
         return;
     }
     omaVarisarja = varit;
@@ -119,3 +119,5 @@ function vaihdaSavelnimisto() {
 document.getElementById("savelnimisto").value = asetukset.savelnimisto;
 document.getElementById("nakymavalitsin").value = asetukset.nakymat;
 piirraYmpyra();
+
+vaihdaKieli(aktiivinenKieli, false);

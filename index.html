@@ -2,7 +2,7 @@
 <html lang="fi">
   <head>
     <meta charset="UTF-8" />
-    <title>Kvinttiympyrä</title>
+    <title data-i18n="title">Kvinttiympyrä</title>
 
 
     <link rel="stylesheet" href="css/style.css" />
@@ -18,65 +18,75 @@
             Piilota nuottiviivastot
         </button>
 
-        <button onclick="tallennaSVG()">
+        <button onclick="tallennaSVG()" data-i18n="svg">
             Tallenna SVG
         </button>
 
-        <button onclick="tallennaPNG()">
+        <button onclick="tallennaPNG()" data-i18n="png">
             Tallenna PNG
         </button>
 
-        <select id="pngKerroin">
+        <select id="pngKerroin" data-i18n-label="scale">
             <option value="1">1 ×</option>
             <option value="2">2 ×</option>
             <option value="4">4 ×</option>
         </select>
 
-        <select id="nakymavalitsin" onchange="vaihdaNakymat()">
-            <option value="duuriMolli">Duuri ja molli</option>
-            <option value="duurirengas">Duurirengas</option>
-            <option value="duuriympyra">Duuriympyrä</option>
+        <select id="nakymavalitsin" data-i18n-label="view" onchange="vaihdaNakymat()">
+            <option value="duuriMolli" data-i18n="both">Duuri ja molli</option>
+            <option value="duurirengas" data-i18n="ring">Duurirengas</option>
+            <option value="duuriympyra" data-i18n="circle">Duuriympyrä</option>
         </select>
 
-        <select id="savelnimisto" aria-label="Sävelnimistö" onchange="vaihdaSavelnimisto()">
-            <option value="latinalainen">Latinalainen sävelnimistö (DO RE MI)</option>
-            <option value="anglosaksinen">Anglosaksinen sävelnimistö (A B C)</option>
-            <option value="saksalainen">Saksalainen sävelnimistö (A H C)</option>
+        <select id="savelnimisto" data-i18n-label="names" onchange="vaihdaSavelnimisto()">
+            <option value="latinalainen" data-i18n="latin">Latinalainen sävelnimistö (DO RE MI)</option>
+            <option value="anglosaksinen" data-i18n="english">Anglosaksinen sävelnimistö (A B C)</option>
+            <option value="saksalainen" data-i18n="german">Saksalainen sävelnimistö (A H C)</option>
         </select>
 
-        <select id="varikartta" onchange="vaihdaVarikartta()">
-            <option value="alkuperainen">Alkuperäinen</option>
-            <option value="sininen">Hillitty sininen</option>
-            <option value="pastelli">Pastelli</option>
-            <option value="harmaa">Harmaasävy</option>
-            <option value="mustavalkoinen">Mustavalkoinen</option>
-            <option value="custom">Custom...</option>
+        <select id="varikartta" data-i18n-label="palette" onchange="vaihdaVarikartta()">
+            <option value="alkuperainen" data-i18n="original">Alkuperäinen</option>
+            <option value="sininen" data-i18n="blue">Hillitty sininen</option>
+            <option value="pastelli" data-i18n="pastel">Pastelli</option>
+            <option value="harmaa" data-i18n="gray">Harmaasävy</option>
+            <option value="mustavalkoinen" data-i18n="bw">Mustavalkoinen</option>
+            <option value="custom" data-i18n="custom">Custom...</option>
         </select>
 
-        <button type="button" onclick="muokkaaVarikarttaa()">Muokkaa</button>
+        <button type="button" onclick="muokkaaVarikarttaa()" data-i18n="edit">Muokkaa</button>
+        <select id="kielivalitsin" data-i18n-label="language" onchange="vaihdaKieli(this.value)">
+            <option value="fi">Suomi</option>
+            <option value="en">English</option>
+            <option value="uk">Українська</option>
+            <option value="it">Italiano</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+        </select>
     </div>
 
     <dialog id="variDialogi">
-        <h3>Oma värikartta</h3>
-        <p>Liitä HEX-värikoodit välilyönnein eroteltuina.</p>
+        <h3 data-i18n="dialog">Oma värikartta</h3>
+        <p data-i18n="hex">Liitä HEX-värikoodit välilyönnein eroteltuina.</p>
         <textarea id="omaVarikartta"
             rows="5"
             cols="50"
             placeholder="#aabbcc #ddeeff #ccddee"></textarea>
-        <p>Tai lataa värikartta tekstitiedostosta:</p>
+        <p data-i18n="file">Tai lataa värikartta tekstitiedostosta:</p>
         <input type="file"
-            accept=".txt"
+            accept=".txt" data-i18n-label="filelabel"
             onchange="lueVarikartta(this)">
         <p id="variVirhe" style="color: red;"></p>
-        <button onclick="kaytaOmaaVarikarttaa()">
+        <button onclick="kaytaOmaaVarikarttaa()" data-i18n="apply">
             Ota käyttöön
         </button>
-        <button onclick="peruVarikartta()">
+        <button onclick="peruVarikartta()" data-i18n="cancel">
             Peruuta
         </button>
     </dialog>
 
 
+    <script src="data/kielet.js"></script>
+    <script src="js/kielivalinta.js"></script>
     <script src="js/asetukset.js"></script>
     <script src="data/sektorit.js"></script>
     <script src="data/savelnimet.js"></script>
