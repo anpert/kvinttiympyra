@@ -16,20 +16,21 @@ let viivastotNakyvissa = true;
                     : "Näytä nuottiviivastot";
 }
 
-
-
     
 let aktiivinenVarikartta = "alkuperainen";
 let omaVarisarja = [];
 
 function vaihdaVarikartta() {
     const valinta = document.getElementById("varikartta").value;
+
     if (valinta === "custom") {
-        document.getElementById("variDialogi").showModal();
+        muokkaaVarikarttaa();
         return;
     }
+
     aktiivinenVarikartta = valinta;
     paivitaVarit();
+}
 }
 
 function paivitaVarit() {
@@ -74,6 +75,7 @@ function kaytaOmaaVarikarttaa() {
     }
     omaVarisarja = varit;
     aktiivinenVarikartta = "custom";
+    document.getElementById("varikartta").value = "custom";
     document.getElementById("variVirhe").textContent = "";
     document.getElementById("variDialogi").close();
     paivitaVarit();
@@ -92,3 +94,16 @@ function peruVarikartta() {
 }
 
 document.getElementById("variDialogi").addEventListener("cancel", peruVarikartta);
+
+function muokkaaVarikarttaa() {
+    const dialogi = document.getElementById("variDialogi");
+
+    document.getElementById("omaVarikartta").value =
+        omaVarisarja.join(" ");
+
+    document.getElementById("variVirhe").textContent = "";
+
+    if (!dialogi.open) {
+        dialogi.showModal();
+    }
+}
