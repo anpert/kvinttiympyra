@@ -42,7 +42,7 @@ function paivitaVarit() {
     if (aktiivinenVarikartta === "custom") {
         varit = omaVarisarja;
     } else if (aktiivinenVarikartta !== "alkuperainen") {
-        varit = varikartat[aktiivinenVarikartta].trim().split(/\s+/);
+        varit = varikartat[aktiivinenVarikartta].duuri;
     }
     polut.forEach(polku => {
         const i = Number(polku.dataset.indeksi);
@@ -54,7 +54,8 @@ function paivitaVarit() {
             mollivari = rivi[3];
         } else {
             duurivari = varit[i % varit.length];
-            mollivari = vaalennaVari(duurivari, 25);
+            const mollit = varikartat[aktiivinenVarikartta]?.molli;
+            mollivari = mollit?.length ? mollit[i % mollit.length] : vaalennaVari(duurivari, 25);
         }
         polku.setAttribute("fill", polku.dataset.tyyppi === "duuri" ? duurivari : mollivari);
     });
@@ -120,4 +121,19 @@ document.getElementById("savelnimisto").value = asetukset.savelnimisto;
 document.getElementById("nakymavalitsin").value = asetukset.nakymat;
 piirraYmpyra();
 
+rakennaVarikarttavalikko();
 vaihdaKieli(aktiivinenKieli, false);
+
+function rakennaVarikarttavalikko() {
+    const valikko = document.getElementById("varikartta");
+    valikko.replaceChildren();
+    for (const [id, kartta] of Object.entries(varikartat)) {
+        const opt = new Option(kartta.nimiavain ? kaanna(kartta.nimiavain) : kartta.nimi, id);
+        if (kartta.nimiavain) opt.dataset.i18n = kartta.nimiavain;
+        valikko.add(opt);
+    }
+    const oma = new Option(kaanna("custom"), "custom");
+    oma.dataset.i18n = "custom";
+    valikko.add(oma);
+    valikko.value = aktiivinenVarikartta;
+}
