@@ -1,19 +1,19 @@
+
 <!doctype html>
 <html lang="fi">
-  <head>
-    <meta charset="UTF-8" />
+
+<head>
+    <meta charset="UTF-8">
     <title>Kvinttiympyrä</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
 
+<body>
 
-    <link rel="stylesheet" href="css/style.css" />
-
-
-
-
-  </head>
-  <body>
     <svg id="ympyra" xmlns="http://www.w3.org/2000/svg"></svg>
+
     <div class="tyokalut">
+
         <button id="viivastoPainike" onclick="vaihdaViivastot()">
             Piilota nuottiviivastot
         </button>
@@ -32,33 +32,57 @@
             <option value="4">4 ×</option>
         </select>
 
+        <!-- Värikarttavalitsin -->
 
-<button type="button" onclick="muokkaaVarikarttaa()">
-    Muokkaa
-</button>
+        <select id="varikartta" onchange="vaihdaVarikartta()">
+            <option value="alkuperainen">Alkuperäinen</option>
+            <option value="sininen">Hillitty sininen</option>
+            <option value="pastelli">Pastelli</option>
+            <option value="harmaa">Harmaasävy</option>
+            <option value="mustavalkoinen">Mustavalkoinen</option>
+            <option value="custom">Custom...</option>
+        </select>
+
+        <!-- Oman värikartan muokkaaminen -->
+
+        <button type="button" onclick="muokkaaVarikarttaa()">
+            Muokkaa
+        </button>
 
     </div>
 
+    <!-- Värikarttadialogi -->
+
     <dialog id="variDialogi">
+
         <h3>Oma värikartta</h3>
+
         <p>Liitä HEX-värikoodit välilyönnein eroteltuina.</p>
+
         <textarea id="omaVarikartta"
             rows="5"
             cols="50"
             placeholder="#aabbcc #ddeeff #ccddee"></textarea>
+
         <p>Tai lataa värikartta tekstitiedostosta:</p>
+
         <input type="file"
             accept=".txt"
             onchange="lueVarikartta(this)">
+
         <p id="variVirhe" style="color: red;"></p>
+
         <button onclick="kaytaOmaaVarikarttaa()">
             Ota käyttöön
         </button>
+
         <button onclick="peruVarikartta()">
             Peruuta
         </button>
+
     </dialog>
 
+    <!-- JavaScript-tiedostot -->
 
     <script src="js/asetukset.js"></script>
     <script src="data/sektorit.js"></script>
@@ -68,5 +92,7 @@
     <script src="js/main.js"></script>
     <script src="js/tallennus.js"></script>
     <script src="js/kayttoliittyma.js"></script>
-  </body>
+
+</body>
+
 </html>

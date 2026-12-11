@@ -31,7 +31,6 @@ function vaihdaVarikartta() {
     aktiivinenVarikartta = valinta;
     paivitaVarit();
 }
-}
 
 function paivitaVarit() {
     const polut = svg.querySelectorAll(".varisektori");
