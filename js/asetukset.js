@@ -1,4 +1,5 @@
 const asetukset = {
+    nakymat: "duuriMolli",
     halkaisija: 1100,
     ulkosade: 380,
     sisasade: 260,

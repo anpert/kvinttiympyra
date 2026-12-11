@@ -1,8 +1,12 @@
-let viivastotNakyvissa = true;
+let viivastotNakyvissa = asetukset.nuottiviivasto.nayta;
 
         function vaihdaViivastot() {
 
             viivastotNakyvissa = !viivastotNakyvissa;
+            paivitaViivastot();
+        }
+
+        function paivitaViivastot() {
 
             document.querySelectorAll(".nuottiviivasto")
                 .forEach(viivasto => {
@@ -16,18 +20,18 @@ let viivastotNakyvissa = true;
                     : "Näytä nuottiviivastot";
 }
 
+
+
     
 let aktiivinenVarikartta = "alkuperainen";
 let omaVarisarja = [];
 
 function vaihdaVarikartta() {
     const valinta = document.getElementById("varikartta").value;
-
     if (valinta === "custom") {
         muokkaaVarikarttaa();
         return;
     }
-
     aktiivinenVarikartta = valinta;
     paivitaVarit();
 }
@@ -40,7 +44,9 @@ function paivitaVarit() {
     } else if (aktiivinenVarikartta !== "alkuperainen") {
         varit = varikartat[aktiivinenVarikartta].trim().split(/\s+/);
     }
-    sektorit.forEach((rivi, i) => {
+    polut.forEach(polku => {
+        const i = Number(polku.dataset.indeksi);
+        const rivi = sektorit[i];
         let duurivari;
         let mollivari;
         if (aktiivinenVarikartta === "alkuperainen") {
@@ -50,8 +56,7 @@ function paivitaVarit() {
             duurivari = varit[i % varit.length];
             mollivari = vaalennaVari(duurivari, 25);
         }
-        polut[i * 2].setAttribute("fill", duurivari);
-        polut[i * 2 + 1].setAttribute("fill", mollivari);
+        polku.setAttribute("fill", polku.dataset.tyyppi === "duuri" ? duurivari : mollivari);
     });
 }
 
@@ -96,13 +101,15 @@ document.getElementById("variDialogi").addEventListener("cancel", peruVarikartta
 
 function muokkaaVarikarttaa() {
     const dialogi = document.getElementById("variDialogi");
-
-    document.getElementById("omaVarikartta").value =
-        omaVarisarja.join(" ");
-
+    document.getElementById("omaVarikartta").value = omaVarisarja.join(" ");
     document.getElementById("variVirhe").textContent = "";
-
-    if (!dialogi.open) {
-        dialogi.showModal();
-    }
+    if (!dialogi.open) dialogi.showModal();
 }
+
+function vaihdaNakymat() {
+    asetukset.nakymat = document.getElementById("nakymavalitsin").value;
+    piirraYmpyra();
+}
+
+document.getElementById("nakymavalitsin").value = asetukset.nakymat;
+piirraYmpyra();

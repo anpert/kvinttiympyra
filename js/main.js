@@ -1,41 +1,26 @@
 const svg = document.getElementById("ympyra");
-      const ns = "http://www.w3.org/2000/svg";
+const ns = "http://www.w3.org/2000/svg";
+const koko = asetukset.halkaisija;
+const keskus = koko / 2;
+svg.setAttribute("viewBox", `0 0 ${koko} ${koko}`);
+svg.style.background = asetukset.taustavari;
 
-      const koko = asetukset.halkaisija;
-      const keskus = koko / 2;
-
-      svg.setAttribute("viewBox", `0 0 ${koko} ${koko}`);
-      svg.style.background = asetukset.taustavari;
-
-      
-const ulko = asetukset.ulkosade;
-      const sisa = asetukset.sisasade;
-      const leveys = 360 / sektorit.length;
-
-      // 1. Piirretään kvinttiympyrän sektorit ja tekstit
-
-      sektorit.forEach((rivi, i) => {
+function piirraYmpyra() {
+    svg.replaceChildren();
+    const ulko = asetukset.ulkosade;
+    const sisa = asetukset.sisasade;
+    const leveys = 360 / sektorit.length;
+    const nakymat = asetukset.nakymat;
+    const mollit = nakymat === "duuriMolli";
+    const sisaraja = nakymat === "duuriympyra" ? 0 : sisa;
+    sektorit.forEach((rivi, i) => {
         const [duuri, molli, duurivari, mollivari] = rivi;
         const kulma = -90 + i * leveys;
-
-        sektori(sisa, ulko, kulma, leveys, duurivari);
-        sektori(0, sisa, kulma, leveys, mollivari);
-
-        teksti(
-          duuri,
-          (ulko + sisa) / 2,
-          kulma,
-          asetukset.duurifontti
-        );
-
-        teksti(
-          molli,
-          sisa * 0.75,
-          kulma,
-          asetukset.mollifontti
-        );
-      });
-
+        sektori(sisaraja, ulko, kulma, leveys, duurivari, "duuri", i);
+        if (mollit) sektori(0, sisa, kulma, leveys, mollivari, "molli", i);
+        teksti(duuri, nakymat === "duuriympyra" ? ulko * 0.75 : (ulko + sisa) / 2, kulma, asetukset.duurifontti);
+        if (mollit) teksti(molli, sisa * 0.75, kulma, asetukset.mollifontti);
+    });
       // 2. Piirretään nuottiviivastot
 
       sektorit.forEach((rivi, i) => {
@@ -98,3 +83,7 @@ const ulko = asetukset.ulkosade;
             piirraNuottiviivasto(kulma, etumerkit[0]);
         }
       });
+
+    paivitaVarit();
+    paivitaViivastot();
+}

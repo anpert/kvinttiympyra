@@ -15,7 +15,7 @@ function elementti(nimi, ominaisuudet) {
         return [keskus + sade * Math.cos(rad), keskus + sade * Math.sin(rad)];
       }
 
-      function sektori(r1, r2, kulma, leveys, vari) {
+      function sektori(r1, r2, kulma, leveys, vari, tyyppi, indeksi) {
         const a = kulma - leveys / 2;
         const b = kulma + leveys / 2;
 
@@ -40,6 +40,8 @@ function elementti(nimi, ominaisuudet) {
 
        elementti("path", {
             class: "varisektori",
+            "data-tyyppi": tyyppi,
+            "data-indeksi": indeksi,
           d: d,
           fill: vari,
           stroke: asetukset.reunavari,
