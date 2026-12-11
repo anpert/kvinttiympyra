@@ -1,8 +1,5 @@
+# KVINTTIYMPYRÄ
 
-
-
-#Structure
-KVINTTIYMPYRA
     index.html
     css/
         style.css
@@ -18,9 +15,9 @@ KVINTTIYMPYRA
         varikartat.js
 
 
-# Custom color:
+## Custom colours:
 
-* #385c85 #527497 #6b8caa #85a3bc #9ebbcf #b8d3e1
+#385c85 #527497 #6b8caa #85a3bc #9ebbcf #b8d3e1
 
 ## Skrjabin- värikartta
 #ef2020 #ffa078 #ffe000 #42b84b #a9d8f5 #a9d8f5 #2455df #8c40bc #ae468d #87939e #87939e #a51c24
