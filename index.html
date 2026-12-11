@@ -62,7 +62,12 @@
     <details id="asetuspaneeli">
         <summary data-i18n="settings">Asetukset</summary>
         <div id="asetuskentat"></div>
-        <button type="button" onclick="palautaUlkoasu()" data-i18n="resetSettings">Palauta oletukset</button>
+        <button type="button" onclick="palautaUlkoasu()" data-i18n="resetSettings">Palauta ulkoasu</button>
+        <button type="button" onclick="palautaTehdasasetukset()" data-i18n="factoryReset">Palauta tehdasasetukset</button>
+        <button type="button" onclick="vieAsetukset()" data-i18n="exportSettings">Vie asetukset</button>
+        <button type="button" onclick="document.getElementById('asetustiedosto').click()" data-i18n="importSettings">Tuo asetukset</button>
+        <input hidden type="file" id="asetustiedosto" accept=".json,application/json" onchange="tuoAsetukset(this)">
+        <p id="asetustila" role="status"></p>
     </details>
     <dialog id="variDialogi">
         <h3 data-i18n="dialog">Oma värikartta</h3>
@@ -97,5 +102,6 @@
     <script src="js/tallennus.js"></script>
     <script src="js/kayttoliittyma.js"></script>
     <script src="js/asetuspaneeli.js"></script>
+  <script src="js/asetustallennus.js"></script>
   </body>
 </html>

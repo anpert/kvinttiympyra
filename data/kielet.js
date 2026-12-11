@@ -1,5 +1,10 @@
 const kielet = {
     "fi": {
+        "exportSettings": "Vie asetukset",
+        "importSettings": "Tuo asetukset",
+        "storageError": "Asetusten tallennus ei ole käytettävissä.",
+        "importError": "Asetustiedosto on virheellinen tai yhteensopimaton.",
+
         "title": "Kvinttiympyrä",
         "hide": "Piilota nuottiviivastot",
         "show": "Näytä nuottiviivastot",
@@ -34,6 +39,11 @@ const kielet = {
         "filelabel": "Värikarttatiedosto"
     },
     "en": {
+        "exportSettings": "Export settings",
+        "importSettings": "Import settings",
+        "storageError": "Settings storage unavailable.",
+        "importError": "Invalid or incompatible settings.",
+
         "title": "Circle of fifths",
         "hide": "Hide staves",
         "show": "Show staves",
@@ -68,6 +78,11 @@ const kielet = {
         "filelabel": "Palette file"
     },
     "uk": {
+        "exportSettings": "Експорт налаштувань",
+        "importSettings": "Імпорт налаштувань",
+        "storageError": "Збереження налаштувань недоступне.",
+        "importError": "Некоректні або несумісні налаштування.",
+
         "title": "Квінтове коло",
         "hide": "Приховати нотні стани",
         "show": "Показати нотні стани",
@@ -102,6 +117,11 @@ const kielet = {
         "filelabel": "Файл палітри"
     },
     "it": {
+        "exportSettings": "Esporta impostazioni",
+        "importSettings": "Importa impostazioni",
+        "storageError": "Salvataggio non disponibile.",
+        "importError": "Impostazioni non valide o incompatibili.",
+
         "title": "Circolo delle quinte",
         "hide": "Nascondi i pentagrammi",
         "show": "Mostra i pentagrammi",
@@ -136,6 +156,11 @@ const kielet = {
         "filelabel": "File della tavolozza"
     },
     "fr": {
+        "exportSettings": "Exporter les paramètres",
+        "importSettings": "Importer les paramètres",
+        "storageError": "Enregistrement indisponible.",
+        "importError": "Paramètres invalides ou incompatibles.",
+
         "title": "Cycle des quintes",
         "hide": "Masquer les portées",
         "show": "Afficher les portées",
@@ -170,6 +195,11 @@ const kielet = {
         "filelabel": "Fichier de palette"
     },
     "de": {
+        "exportSettings": "Einstellungen exportieren",
+        "importSettings": "Einstellungen importieren",
+        "storageError": "Speicherung nicht verfügbar.",
+        "importError": "Ungültige oder inkompatible Einstellungen.",
+
         "title": "Quintenzirkel",
         "hide": "Notensysteme ausblenden",
         "show": "Notensysteme anzeigen",
@@ -211,3 +241,10 @@ Object.assign(kielet.uk, {"settings": "Налаштування", "resetSettings
 Object.assign(kielet.it, {"settings": "Impostazioni", "resetSettings": "Ripristina predefiniti", "setting_ulkosade": "Raggio esterno", "setting_sisasade": "Raggio interno", "setting_duurifontti": "Dimensione carattere maggiore", "setting_mollifontti": "Dimensione carattere minore", "setting_fontti": "Carattere", "setting_automaattinenTekstivari": "Colore testo automatico", "setting_tekstivari": "Colore testo", "setting_taustavari": "Colore sfondo", "setting_reunavari": "Colore bordo", "setting_reunapaksuus": "Spessore bordo", "setting_nuottiviivasto.sade": "Raggio pentagrammi", "setting_nuottiviivasto.leveys": "Larghezza pentagramma", "setting_nuottiviivasto.viivavali": "Spaziatura linee", "setting_nuottiviivasto.kierto": "Rotazione pentagramma", "setting_nuottiviivasto.tangentiaalinen": "Pentagrammi tangenziali", "setting_enharmoniset.nayta": "Pentagrammi enarmonici", "setting_enharmoniset.asettelu": "Disposizione enarmonica", "setting_enharmoniset.etaisyys": "Distanza enarmonica", "setting_tallennus.lapinakyvaTausta": "Sfondo trasparente esportazione", "stacked": "Sovrapposti", "sideBySide": "Affiancati", "differentRadii": "Raggi diversi"});
 Object.assign(kielet.fr, {"settings": "Paramètres", "resetSettings": "Rétablir les valeurs par défaut", "setting_ulkosade": "Rayon extérieur", "setting_sisasade": "Rayon intérieur", "setting_duurifontti": "Taille du texte majeur", "setting_mollifontti": "Taille du texte mineur", "setting_fontti": "Police", "setting_automaattinenTekstivari": "Couleur du texte automatique", "setting_tekstivari": "Couleur du texte", "setting_taustavari": "Couleur de fond", "setting_reunavari": "Couleur du contour", "setting_reunapaksuus": "Épaisseur du contour", "setting_nuottiviivasto.sade": "Rayon des portées", "setting_nuottiviivasto.leveys": "Largeur de portée", "setting_nuottiviivasto.viivavali": "Espacement des lignes", "setting_nuottiviivasto.kierto": "Rotation de portée", "setting_nuottiviivasto.tangentiaalinen": "Portées tangentielles", "setting_enharmoniset.nayta": "Portées enharmoniques", "setting_enharmoniset.asettelu": "Disposition enharmonique", "setting_enharmoniset.etaisyys": "Distance enharmonique", "setting_tallennus.lapinakyvaTausta": "Fond transparent à l’export", "stacked": "Superposées", "sideBySide": "Côte à côte", "differentRadii": "Rayons différents"});
 Object.assign(kielet.de, {"settings": "Einstellungen", "resetSettings": "Standardwerte wiederherstellen", "setting_ulkosade": "Außenradius", "setting_sisasade": "Innenradius", "setting_duurifontti": "Schriftgröße Dur", "setting_mollifontti": "Schriftgröße Moll", "setting_fontti": "Schriftart", "setting_automaattinenTekstivari": "Automatische Textfarbe", "setting_tekstivari": "Textfarbe", "setting_taustavari": "Hintergrundfarbe", "setting_reunavari": "Randfarbe", "setting_reunapaksuus": "Randstärke", "setting_nuottiviivasto.sade": "Radius der Notensysteme", "setting_nuottiviivasto.leveys": "Breite des Notensystems", "setting_nuottiviivasto.viivavali": "Linienabstand", "setting_nuottiviivasto.kierto": "Drehung des Notensystems", "setting_nuottiviivasto.tangentiaalinen": "Tangentiale Notensysteme", "setting_enharmoniset.nayta": "Enharmonische Notensysteme", "setting_enharmoniset.asettelu": "Enharmonische Anordnung", "setting_enharmoniset.etaisyys": "Enharmonischer Abstand", "setting_tallennus.lapinakyvaTausta": "Transparenter Exporthintergrund", "stacked": "Übereinander", "sideBySide": "Nebeneinander", "differentRadii": "Verschiedene Radien"});
+
+Object.assign(kielet.fi, {"resetSettings": "Palauta ulkoasu", "factoryReset": "Palauta tehdasasetukset", "factoryConfirm": "Palautetaanko tehdasasetukset? Omat asetukset ja oma värikartta menetetään. Kieli säilyy."});
+Object.assign(kielet.en, {"resetSettings": "Reset appearance", "factoryReset": "Restore factory settings", "factoryConfirm": "Restore factory settings? Your settings and custom palette will be lost. Language will be preserved."});
+Object.assign(kielet.uk, {"resetSettings": "Скинути оформлення", "factoryReset": "Відновити заводські налаштування", "factoryConfirm": "Відновити заводські налаштування? Ваші налаштування та власну палітру буде втрачено. Мова збережеться."});
+Object.assign(kielet.it, {"resetSettings": "Ripristina aspetto", "factoryReset": "Ripristina impostazioni di fabbrica", "factoryConfirm": "Ripristinare le impostazioni di fabbrica? Le impostazioni e la tavolozza personalizzata saranno perse. La lingua verrà mantenuta."});
+Object.assign(kielet.fr, {"resetSettings": "Réinitialiser l’apparence", "factoryReset": "Rétablir les paramètres d’usine", "factoryConfirm": "Rétablir les paramètres d’usine ? Vos réglages et votre palette personnalisée seront perdus. La langue sera conservée."});
+Object.assign(kielet.de, {"resetSettings": "Aussehen zurücksetzen", "factoryReset": "Werkseinstellungen wiederherstellen", "factoryConfirm": "Werkseinstellungen wiederherstellen? Eigene Einstellungen und die eigene Farbpalette gehen verloren. Die Sprache bleibt erhalten."});
