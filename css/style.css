@@ -1,0 +1,47 @@
+body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-family: Arial, sans-serif;
+    }
+
+    svg {
+        width: 90vmin;
+        height: 90vmin;
+    }
+
+    .tyokalut {
+        display: flex;
+        gap: 10px;
+        margin: 15px;
+        align-items: center;
+    }
+
+    button, select {
+        padding: 8px 15px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+@media print {
+    .tyokalut {
+        display: none;
+    }
+
+    svg {
+        width: 100%;
+        height: auto;
+    }
+
+    body {
+        margin: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 10mm;
+    }
+}

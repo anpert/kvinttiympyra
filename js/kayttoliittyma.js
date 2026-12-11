@@ -1,0 +1,94 @@
+let viivastotNakyvissa = true;
+
+        function vaihdaViivastot() {
+
+            viivastotNakyvissa = !viivastotNakyvissa;
+
+            document.querySelectorAll(".nuottiviivasto")
+                .forEach(viivasto => {
+                    viivasto.style.display =
+                        viivastotNakyvissa ? "" : "none";
+                });
+
+            document.getElementById("viivastoPainike").textContent =
+                viivastotNakyvissa
+                    ? "Piilota nuottiviivastot"
+                    : "Näytä nuottiviivastot";
+}
+
+
+
+    
+let aktiivinenVarikartta = "alkuperainen";
+let omaVarisarja = [];
+
+function vaihdaVarikartta() {
+    const valinta = document.getElementById("varikartta").value;
+    if (valinta === "custom") {
+        document.getElementById("variDialogi").showModal();
+        return;
+    }
+    aktiivinenVarikartta = valinta;
+    paivitaVarit();
+}
+
+function paivitaVarit() {
+    const polut = svg.querySelectorAll(".varisektori");
+    let varit = [];
+    if (aktiivinenVarikartta === "custom") {
+        varit = omaVarisarja;
+    } else if (aktiivinenVarikartta !== "alkuperainen") {
+        varit = varikartat[aktiivinenVarikartta].trim().split(/\s+/);
+    }
+    sektorit.forEach((rivi, i) => {
+        let duurivari;
+        let mollivari;
+        if (aktiivinenVarikartta === "alkuperainen") {
+            duurivari = rivi[2];
+            mollivari = rivi[3];
+        } else {
+            duurivari = varit[i % varit.length];
+            mollivari = vaalennaVari(duurivari, 25);
+        }
+        polut[i * 2].setAttribute("fill", duurivari);
+        polut[i * 2 + 1].setAttribute("fill", mollivari);
+    });
+}
+
+function vaalennaVari(vari, prosentti) {
+    const kerroin = prosentti / 100;
+    const rgb = [1, 3, 5].map(i => {
+        const arvo = parseInt(vari.substring(i, i + 2), 16);
+        return Math.round(arvo + (255 - arvo) * kerroin);
+    });
+    return "#" + rgb.map(arvo => arvo.toString(16).padStart(2, "0")).join("");
+}
+
+function kaytaOmaaVarikarttaa() {
+    const teksti = document.getElementById("omaVarikartta").value;
+    const varit = teksti.trim().split(/\s+/);
+    const kelvollinen = varit.every(vari => /^#[0-9a-fA-F]{6}$/.test(vari));
+    if (!kelvollinen) {
+        document.getElementById("variVirhe").textContent = "Tarkista HEX-värikoodit.";
+        return;
+    }
+    omaVarisarja = varit;
+    aktiivinenVarikartta = "custom";
+    document.getElementById("variVirhe").textContent = "";
+    document.getElementById("variDialogi").close();
+    paivitaVarit();
+}
+
+async function lueVarikartta(input) {
+    const tiedosto = input.files[0];
+    if (!tiedosto) return;
+    document.getElementById("omaVarikartta").value = await tiedosto.text();
+    input.value = "";
+}
+
+function peruVarikartta() {
+    document.getElementById("variDialogi").close();
+    document.getElementById("varikartta").value = aktiivinenVarikartta;
+}
+
+document.getElementById("variDialogi").addEventListener("cancel", peruVarikartta);
