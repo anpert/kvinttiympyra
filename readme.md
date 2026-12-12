@@ -2,7 +2,18 @@
 
 Version 1.0.0
 
-![Human Involved](assets/human-involved.webp)
+<a href="NOTICE.md">
+  <img src="assets/human-involved.webp"
+       alt="Human Involved" width="100"
+       align="middle">
+</a>
+&nbsp;&nbsp;
+<a href="LICENSE">
+  <img src="assets/legal-license-mit.svg"
+       alt="MIT License" width = "140" align="middle">
+</a>
+
+
 
 [English](#english) · [Lisenssi / License](LICENSE)
 
