@@ -128,5 +128,26 @@ const varikartat = {
             "#ffffff",
             "#ffffff"
         ]
-    }
+    },
+
+"ukraine": {
+"nimi": "Ukraine (inspired)",
+"duuri": [
+"#0057B7",
+"#ffffff",
+"#ffffff",
+"#ffffff",
+"#ffffff",
+"#ffffff",
+"#FFD700",
+"#ffffff",
+"#ffffff",
+"#ffffff",
+"#ffffff",
+"#ffffff"
+]
+}    
+
+
+    
 };
