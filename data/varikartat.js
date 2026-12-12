@@ -130,20 +130,20 @@ const varikartat = {
         ]
     },
     "ukraine": {
-    "   nimi": "Ukraine (inspired)",
+        "nimi": "Ukraine (inspired)",
         "duuri": [
             "#0057B7",
-            "#ffffff",
-            "#ffffff",
-            "#ffffff",
-            "#ffffff",
+            "#0057B7",
+            "#0057B7",
             "#ffffff",
             "#FFD700",
+            "#FFD700",
+            "#FFD700",
+            "#FFD700",
+            "#FFD700",
             "#ffffff",
-            "#ffffff",
-            "#ffffff",
-            "#ffffff",
-            "#ffffff"
+            "#0057B7",
+            "#0057B7",
         ]
     }    
 };
