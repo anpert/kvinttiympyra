@@ -143,7 +143,7 @@ const varikartat = {
             "#FFD700",
             "#ffffff",
             "#0057B7",
-            "#0057B7",
+            "#0057B7"
         ]
     }    
 };
